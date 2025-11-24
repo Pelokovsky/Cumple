@@ -1,0 +1,344 @@
+/* --- Variables de Diseño --- */
+:root {
+    --snoopy-blue: #a3c4f3;
+    --snoopy-green: #c4f3a3; 
+    --snoopy-font: 'Permanent Marker', cursive; 
+    --body-font: 'Arial', sans-serif; 
+    --text-color: #444;
+}
+
+/* --- MEJORA: Barra de Desplazamiento Temática (WebKit) --- */
+::-webkit-scrollbar {
+    width: 10px;
+}
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+    background: var(--snoopy-blue);
+    border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #7aacee;
+}
+
+
+/* --- Estilos Generales y Fondo Parallax --- */
+body {
+    background-image: url('images/snoppy_fondo.jpg'); 
+    background-size: cover; 
+    background-attachment: fixed; /* MEJORA: Efecto Parallax */
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    font-family: var(--body-font); 
+    /* Cursor personalizado (Asegúrate que 'cursor.png' esté en la carpeta icons/) */
+    cursor: url('icons/cursor.png'), auto;
+}
+
+/* Aplicamos la fuente cómic a los títulos */
+h1, h2, h3, .countdown, .modal-message-area h5 {
+    font-family: var(--snoopy-font); 
+    font-weight: normal; 
+}
+
+.page-container {
+    background-color: rgba(255, 255, 255, 0.85); 
+    min-height: 100vh;
+    padding: 20px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2); 
+    max-width: 900px; 
+    margin: 0 auto; 
+}
+
+/* --- MEJORA: Animación y Sombra de Título --- */
+@keyframes tilt-shaking {
+    0% { transform: rotate(0deg); }
+    25% { transform: rotate(1deg); }
+    50% { transform: rotate(0deg); }
+    75% { transform: rotate(-1deg); }
+    100% { transform: rotate(0deg); }
+}
+
+#main-title {
+    animation: tilt-shaking 4s infinite ease-in-out;
+}
+
+/* MEJORA: Sombra de texto a títulos y contador */
+h3, .countdown {
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Estilos de Componentes --- */
+header {
+    text-align: center;
+    padding: 20px 0;
+    color: var(--text-color);
+}
+
+h1 {
+    font-size: 2.5em;
+    color: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.header-snoopy-icon {
+    height: 1.2em; 
+    vertical-align: middle; 
+    margin: 0 5px; 
+}
+
+.card {
+    background-color: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    line-height: 1.6;
+    border: 3px solid var(--snoopy-blue);
+    box-shadow: 5px 5px 0 #000; 
+}
+
+h3 {
+    border-bottom: 2px dashed #ccc;
+    padding-bottom: 10px;
+}
+
+#show-surprise-btn {
+    background-color: var(--snoopy-blue);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1.1em;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 15px;
+    box-shadow: 3px 3px 0 #000;
+    transition: background-color 0.2s, box-shadow 0.2s; 
+}
+
+.countdown {
+    font-size: 1.5em;
+    font-weight: normal;
+    color: #E74C3C;
+    margin-top: 10px;
+    padding: 10px;
+    border: 2px dotted #E74C3C;
+    display: inline-block;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 0.9em;
+    color: var(--text-color);
+}
+
+/* --- ESTILOS DE GALERÍA Y BOTONES --- */
+.gallery {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    border: 3px solid var(--snoopy-green);
+    box-shadow: 5px 5px 0 #000; 
+    text-align: center;
+}
+
+.navigation-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.nav-btn {
+    background-color: var(--snoopy-blue);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    font-size: 1em;
+    font-family: var(--body-font);
+    border-radius: 5px;
+    cursor: pointer;
+    box-shadow: 3px 3px 0 #000;
+    transition: background-color 0.2s, box-shadow 0.2s;
+    font-weight: bold;
+}
+
+.nav-btn:hover {
+    background-color: #7aacee;
+}
+
+/* MEJORA: ESTADO ACTIVO DEL BOTÓN */
+.nav-btn.active {
+    background-color: #E74C3C; /* Rojo corazón */
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+    transform: translateY(1px);
+}
+
+/* --- ESTILOS PARA LA VENTANA EMERGENTE (MODAL) --- */
+.modal {
+    display: none; 
+    position: fixed; 
+    z-index: 100; 
+    left: 0;
+    top: 0;
+    width: 100%; 
+    height: 100%;
+    overflow: auto; 
+    background-color: rgba(0,0,0,0.7); 
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 5% auto; 
+    padding: 20px;
+    border: 5px solid var(--snoopy-blue);
+    border-radius: 15px;
+    width: 90%; 
+    max-width: 800px; 
+    box-shadow: 10px 10px 0 #000;
+    /* MEJORA: Animación de Entrada (por defecto invisible) */
+    transform: scale(0.8);
+    opacity: 0;
+    transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+}
+
+/* MEJORA: Estado visible del Modal */
+.modal[style*="display: block"] .modal-content {
+    transform: scale(1);
+    opacity: 1;
+}
+
+.modal-header h4 {
+    font-size: 2em;
+    color: #E74C3C;
+    margin-bottom: 5px;
+}
+
+.modal-message {
+    font-style: italic;
+    margin-bottom: 20px;
+}
+
+.close-btn {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Área de Mensaje FIJO */
+.modal-message-area h5 {
+    color: var(--text-color);
+    font-size: 1.4em;
+    margin-top: 10px;
+    margin-bottom: 5px; 
+}
+
+.message-display {
+    padding: 15px;
+    border: 3px dashed var(--snoopy-blue); 
+    border-radius: 8px;
+    background-color: #f0f8ff; 
+    font-style: italic;
+    line-height: 1.4;
+    text-align: left;
+    margin-bottom: 20px; 
+}
+
+/* Cuadrícula de Fotos y Videos */
+.photo-grid-modal {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); 
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.modal-photo, .video-media {
+    width: 100%;
+    height: 150px; 
+    object-fit: cover;
+    border-radius: 5px;
+    border: 3px solid var(--snoopy-blue);
+    transition: transform 0.3s;
+    cursor: pointer;
+    position: relative;
+}
+
+/* MEJORA: Indicador Visual para Videos */
+.video-media {
+    background-color: black;
+}
+
+/* Pseudo-elemento para simular un icono de Play en la cuadrícula */
+.video-media::after {
+    content: '▶️'; 
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 2em;
+    pointer-events: none; /* Asegura que el clic pase al elemento video */
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.8);
+}
+
+
+/* ------------------------------------------- */
+/* --- LIGHTBOX/VISOR (MEJORA) --- */
+/* ------------------------------------------- */
+.lightbox {
+    display: none;
+    position: fixed;
+    z-index: 200; 
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    text-align: center;
+    padding-top: 60px;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: #fff;
+    font-size: 40px;
+    font-weight: bold;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+#lightbox-image {
+    max-width: 90%;
+    max-height: 90vh;
+    display: block;
+    margin: 0 auto;
+    border: 5px solid white;
+    border-radius: 8px;
+}
+
+/* Media Query para móvil */
+@media (max-width: 600px) {
+    .modal-content {
+        width: 95%;
+        margin: 10% auto;
+    }
+    .photo-grid-modal {
+        /* En móvil, mostramos solo 2 columnas */
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .nav-btn {
+        font-size: 0.9em;
+        padding: 8px 10px;
+    }
+}
